@@ -21,7 +21,7 @@ JSON object gets its own state below a device of this adapter instance.
 - One or more states whose value is a JSON string (e.g. written by MQTT, a script or another
   adapter)
 - Node.js >= 22
-- js-controller >= 3.3.22, admin >= 5.1.13
+- js-controller >= 6.0.11, admin >= 7.6.20
 
 ## Configuration
 
@@ -69,6 +69,8 @@ read-only (`type: mixed`) and written with `ack: true`. The adapter has no `info
 
 ### **WORK IN PROGRESS**
 * [TASK] Harmonize project structure, tooling and tests
+* [TASK] Require js-controller >= 6.0.11 and admin >= 7.6.20
+* [TASK] Test on Node.js 22.x, 24.x and 26.x, publish to npm via trusted publishing and update the Dependabot configuration
 
 ### 0.1.0 (2023-03-29)
 * [TASK] Code refactoring
