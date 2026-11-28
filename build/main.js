@@ -14,23 +14,31 @@ var __copyProps = (to, from, except, desc) => {
   return to;
 };
 var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(
+  // If the importer is in node compatibility mode or this is not an ESM
+  // file that has been converted to a CommonJS file using a Babel-
+  // compatible transform (i.e. "__esModule" has not been set), then set
+  // "default" to the CommonJS "module.exports" for node compatibility.
   isNodeMode || !mod || !mod.__esModule ? __defProp(target, "default", { value: mod, enumerable: true }) : target,
   mod
 ));
 var utils = __toESM(require("@iobroker/adapter-core"));
 var import_json_flattener = __toESM(require("./json-flattener"));
 class JsonConvert extends utils.Adapter {
+  objectConfigurations = {};
+  flattener;
   constructor(options = {}) {
     super({
       ...options,
       name: "json-convert"
     });
-    this.objectConfigurations = {};
     this.flattener = new import_json_flattener.default();
     this.on("ready", this.onReady.bind(this));
     this.on("stateChange", this.onStateChange.bind(this));
     this.on("unload", this.onUnload.bind(this));
   }
+  /**
+   * Is called when databases are connected and adapter received configuration.
+   */
   async onReady() {
     for (const objectConfig of this.config.objects) {
       this.objectConfigurations[objectConfig.objectId] = objectConfig;
@@ -38,6 +46,9 @@ class JsonConvert extends utils.Adapter {
       this.subscribeForeignStates(objectConfig.objectId);
     }
   }
+  /**
+   * Is called when adapter shuts down - callback has to be called under any circumstances!
+   */
   onUnload(callback) {
     try {
       callback();
@@ -45,6 +56,9 @@ class JsonConvert extends utils.Adapter {
       callback();
     }
   }
+  /**
+   * Is called if a subscribed state changes
+   */
   async onStateChange(id, state) {
     if (!state) {
       this.log.info(`state ${id} deleted`);
